@@ -1,63 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Plant Disease Detector</title>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
-<style>
-body{font-family:Arial,sans-serif;margin:0;background:#f3f8f1;color:#18321d;text-align:center}
-.card{max-width:760px;margin:40px auto;padding:32px;background:white;border-radius:22px;box-shadow:0 8px 30px #0001}
-h1{margin-bottom:8px}.sub{color:#58705c}
-button{padding:13px 20px;border:0;border-radius:12px;background:#3f7d4a;color:white;font-size:16px;cursor:pointer}
-input{margin:20px 0}
-#preview{max-width:320px;max-height:320px;border-radius:16px;display:none;margin:15px auto}
-#result{font-size:24px;font-weight:bold;margin:18px}
-.bar{height:14px;background:#e4ece4;border-radius:10px;overflow:hidden;margin:8px 0 18px}
-.fill{height:100%;width:0;background:#5d9966;transition:.3s}
-.small{font-size:13px;color:#667}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An AI-powered plant health detection project built with Teachable Machine.">
+  <title>LeafLens — Plant Health AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
 </head>
 <body>
-<div class="card">
-<h1>🌿 Plant Disease Detector</h1>
-<p class="sub">AI image classification model trained with Google Teachable Machine</p>
-<input id="file" type="file" accept="image/*">
-<img id="preview" alt="Selected leaf">
-<div id="result">Choose a leaf image to begin.</div>
-<div id="scores"></div>
-<p class="small">This school-project model classifies images into the two trained classes: Healthy Leaf and Diseased Leaf.</p>
-</div>
-<script>
-const URL="./model/";
-let model;
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">✳</span> LeafLens</a>
+    <nav>
+      <a href="#how-it-works">How it works</a>
+      <a href="#about">About</a>
+      <a href="#detector" class="nav-cta">Try the detector ↗</a>
+    </nav>
+  </header>
 
-async function loadModel(){
-  try{
-    model=await tmImage.load(URL+"model.json",URL+"metadata.json");
-  }catch(e){
-    document.getElementById("result").textContent="Model could not be loaded. Keep the model folder beside this HTML file.";
-    console.error(e);
-  }
-}
-loadModel();
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> AI FOR HEALTHIER PLANTS</div>
+        <h1>A clearer view<br>of <em>plant health.</em></h1>
+        <p class="hero-text">LeafLens uses an image-classification model to identify the plant categories it has been trained to recognise. Upload a leaf image and explore your model's prediction.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#detector">Try the AI detector <span>↗</span></a>
+          <a class="text-link" href="#how-it-works">Explore the process ↓</a>
+        </div>
+        <div class="hero-note"><span class="tiny-leaf">✦</span> A student AI project built with Google Teachable Machine</div>
+      </div>
+      <div class="hero-art">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="plant-emoji">🌿</div>
+        <div class="art-tag tag-top"><span class="tag-dot"></span> IMAGE CLASSIFICATION</div>
+        <div class="art-tag tag-bottom">Observe · Classify · Learn</div>
+        <div class="art-spark spark-one">✳</div><div class="art-spark spark-two">✧</div>
+      </div>
+    </section>
 
-document.getElementById("file").addEventListener("change", async function(){
-  if(!model || !this.files[0]) return;
-  const img=document.getElementById("preview");
-  img.src=URL.createObjectURL(this.files[0]);
-  img.style.display="block";
-  await img.decode();
-  const predictions=await model.predict(img);
-  predictions.sort((a,b)=>b.probability-a.probability);
-  const top=predictions[0];
-  document.getElementById("result").textContent=top.className+" — "+(top.probability*100).toFixed(1)+"%";
-  document.getElementById("scores").innerHTML=predictions.map(p=>`
-    <div><b>${p.className}</b> — ${(p.probability*100).toFixed(1)}%</div>
-    <div class="bar"><div class="fill" style="width:${p.probability*100}%"></div></div>
-  `).join("");
-});
-</script>
+    <section class="stats-strip">
+      <div><strong>01</strong><span>Upload an image</span></div>
+      <div><strong>02</strong><span>AI analyses the image</span></div>
+      <div><strong>03</strong><span>View the prediction</span></div>
+    </section>
+
+    <section class="detector-section section" id="detector">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE INTERACTIVE DEMO</div><h2>Try the <em>plant detector.</em></h2></div>
+        <p>Choose a clear image of a plant leaf. The model will return the class predictions it learned during training.</p>
+      </div>
+      <div class="detector-card">
+        <div class="upload-panel">
+          <div class="panel-label">01 / YOUR IMAGE</div>
+          <label class="upload-box" for="imageInput" id="uploadBox">
+            <img id="preview" alt="Selected plant leaf preview">
+            <div id="uploadPrompt" class="upload-prompt">
+              <span class="upload-icon">＋</span>
+              <strong>Drop a leaf image here</strong>
+              <span>or <u>browse files</u></span>
+              <small>JPG, PNG or WEBP</small>
+            </div>
+          </label>
+          <input id="imageInput" type="file" accept="image/*" hidden>
+          <div class="upload-actions">
+            <button class="button button-primary" id="predictBtn" disabled>Analyse image <span>↗</span></button>
+            <button class="button button-quiet" id="resetBtn" type="button">Reset</button>
+          </div>
+          <p class="privacy-note">Your selected image is processed in this browser demo.</p>
+        </div>
+        <div class="result-panel">
+          <div class="panel-label">02 / MODEL PREDICTION</div>
+          <div id="resultEmpty" class="result-empty">
+            <div class="result-symbol">⌁</div>
+            <strong>Your results will appear here.</strong>
+            <span>Upload an image, then select “Analyse image”.</span>
+          </div>
+          <div id="resultContent" hidden>
+            <div class="result-kicker">TOP PREDICTION</div>
+            <h3 id="topLabel">—</h3>
+            <div class="confidence-line"><span>Confidence</span><strong id="topConfidence">—</strong></div>
+            <div class="meter"><span id="topMeter"></span></div>
+            <div class="all-predictions-title">ALL CLASS PREDICTIONS</div>
+            <div id="predictionList" class="prediction-list"></div>
+          </div>
+          <div id="status" class="status" role="status">Model not loaded yet.</div>
+        </div>
+      </div>
+      <p class="disclaimer">Educational demonstration only. Predictions depend on the examples used to train this model and are not a professional plant diagnosis.</p>
+    </section>
+
+    <section class="how-section section" id="how-it-works">
+      <div class="eyebrow">THE AI WORKFLOW</div>
+      <h2>From leaf image<br>to <em>model prediction.</em></h2>
+      <div class="steps">
+        <article class="step"><div class="step-number">01</div><div class="step-icon">▧</div><h3>Collect images</h3><p>Images representing the selected plant categories are collected and organised into labelled classes.</p></article>
+        <article class="step"><div class="step-number">02</div><div class="step-icon">⌘</div><h3>Train the model</h3><p>The labelled images are used in Google Teachable Machine to train an image-classification model.</p></article>
+        <article class="step"><div class="step-number">03</div><div class="step-icon">◉</div><h3>Test predictions</h3><p>New images are supplied to the model to observe its predictions and confidence scores.</p></article>
+        <article class="step"><div class="step-number">04</div><div class="step-icon">↗</div><h3>Deploy online</h3><p>The exported model is connected to this website so visitors can try the classifier.</p></article>
+      </div>
+    </section>
+
+    <section class="about-section section" id="about">
+      <div class="about-visual"><div class="about-leaf">🍃</div><span>LEARN · EXPERIMENT · IMPROVE</span></div>
+      <div class="about-copy"><div class="eyebrow">ABOUT THE PROJECT</div><h2>Making AI <em>understandable.</em></h2>
+        <p>This project demonstrates a basic computer-vision workflow using an image-classification model created with Google Teachable Machine. It explores how labelled examples can help a model recognise patterns in images.</p>
+        <p>The website provides a simple interface for testing the trained model. Its output should be interpreted as a prediction, not as a guaranteed diagnosis.</p>
+        <div class="about-facts"><div><strong>Platform</strong><span>Google Teachable Machine</span></div><div><strong>AI task</strong><span>Image classification</span></div><div><strong>Interface</strong><span>Web-based demo</span></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#home"><span class="brand-mark">✳</span> LeafLens</a><span>Class XII · Artificial Intelligence Project</span><a href="#home">Back to top ↑</a></footer>
+  <script src="script.js"></script>
 </body>
 </html>
