@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>LeafLens | A Clearer Path to Plant Health</title>
-  <meta name="description" content="Explore plant health through artificial intelligence with LeafLens.">
+  <meta name="description" content="LeafLens — an AI-powered plant health project.">
+  <title>LeafLens — A clearer path to plant health</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,23 +18,29 @@
 
 <body>
 
-  <!-- NAVIGATION -->
   <header class="topbar">
-    <a href="#" class="brand">LeafLens<span>.</span></a>
+    <a class="brand" href="#home">
+      <span class="brand-mark">✿</span>
+      LeafLens.
+    </a>
 
     <nav>
       <a href="#how-it-works">How it works</a>
       <a href="#about">About</a>
-      <a href="#detector" class="nav-cta">Try the detector ↗</a>
+      <a href="#detector" class="nav-cta">Try ↗</a>
     </nav>
   </header>
 
   <main>
 
     <!-- HERO SECTION -->
-    <section class="hero">
+    <section class="hero" id="home">
+
       <div class="hero-copy">
-        <p class="eyebrow">THE ART OF UNDERSTANDING PLANTS</p>
+        <div class="eyebrow">
+          <span class="pulse"></span>
+          THE ART OF PLANT HEALTH
+        </div>
 
         <h1>
           A clearer path to
@@ -43,225 +48,219 @@
         </h1>
 
         <p class="hero-text">
-          Discover the possibilities of artificial intelligence
-          through plant image classification. A little curiosity
-          can help us understand the natural world better.
+          Discover plant health through the power of artificial intelligence.
         </p>
 
         <div class="hero-actions">
-          <a href="#detector" class="button button-primary">
-            Explore the detector ↗
-          </a>
-
-          <a href="#how-it-works" class="text-link">
-            Discover how it works
+          <a class="button button-primary" href="#detector">
+            Explore LeafLens →
           </a>
         </div>
 
-        <p class="hero-note">
-          AN AI-POWERED PLANT IMAGE CLASSIFICATION PROJECT
-        </p>
+        <div class="hero-note">
+          <span class="tiny-leaf">✿</span>
+          Smarter diagnostics. Healthier plants.
+        </div>
       </div>
 
       <div class="hero-art">
-        <div class="lily-frame">
-          <img
-            src="pink-lily.png"
-            alt="Pink lily with delicate green leaves"
-            class="hero-lily"
-          >
-        </div>
-        <p class="art-caption">A study of nature, with a touch of technology.</p>
-      </div>
-    </section>
-
-    <!-- INTRODUCTION STRIP -->
-    <section class="intro-strip">
-      <p>ARTIFICIAL INTELLIGENCE</p>
-      <span>✦</span>
-      <p>IMAGE CLASSIFICATION</p>
-      <span>✦</span>
-      <p>PLANT HEALTH</p>
-    </section>
-
-    <!-- HOW IT WORKS -->
-    <section class="section how-section" id="how-it-works">
-      <div class="section-heading">
-        <p class="eyebrow">01 — THE PROCESS</p>
-        <h2>How it <em>works.</em></h2>
-        <p>
-          From a simple photograph to an AI-generated prediction,
-          discover the process behind LeafLens.
-        </p>
-      </div>
-
-      <div class="steps">
-        <article class="step">
-          <span class="step-number">01</span>
-          <div class="step-icon">01</div>
-          <h3>Upload</h3>
-          <p>Select an image of a plant leaf from your device.</p>
-        </article>
-
-        <article class="step">
-          <span class="step-number">02</span>
-          <div class="step-icon">02</div>
-          <h3>Analyse</h3>
-          <p>The trained AI model processes the uploaded image.</p>
-        </article>
-
-        <article class="step">
-          <span class="step-number">03</span>
-          <div class="step-icon">03</div>
-          <h3>Classify</h3>
-          <p>The model predicts which category the image belongs to.</p>
-        </article>
-
-        <article class="step">
-          <span class="step-number">04</span>
-          <div class="step-icon">04</div>
-          <h3>Explore</h3>
-          <p>View the prediction and its confidence score.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- ABOUT THE CREATOR -->
-    <section class="section about-section" id="about">
-      <div class="about-art">
         <img
-          src="pink-lily.png"
-          alt="Pink lily botanical artwork"
-          class="about-lily"
+          class="hero-lily"
+          src="lily.png"
+          alt="Pink lily with delicate green leaves"
         >
-        <p>GROWN WITH CURIOSITY</p>
       </div>
 
-      <div class="about-copy">
-        <p class="eyebrow">02 — THE CREATOR</p>
-
-        <h2>A project inspired by <em>curiosity.</em></h2>
-
-        <p>
-          LeafLens is a student-developed project exploring the
-          intersection of Artificial Intelligence and plant health.
-          It demonstrates how image classification can be used
-          to recognise visual patterns in plant leaves.
-        </p>
-
-        <div class="creator-card">
-          <p class="creator-label">MEET THE CREATOR</p>
-          <h3>Vainavi Vinayak</h3>
-          <p>Class XII · Ramagya School</p>
-          <p>
-            Developed as an exploration of artificial intelligence,
-            machine learning and its applications in understanding
-            the natural world.
-          </p>
-        </div>
-      </div>
     </section>
 
-    <!-- AI DETECTOR -->
-    <section class="section detector-section" id="detector">
-      <div class="section-heading">
-        <p class="eyebrow">03 — THE INTERACTIVE EXPERIENCE</p>
-        <h2>Let's look a little <em>closer.</em></h2>
-        <p>
-          Upload a leaf image and let the LeafLens AI model
-          generate its classification prediction.
+    <!-- HOW IT WORKS STRIP -->
+    <section class="stats-strip" id="how-it-works">
+
+      <div class="process-heading">
+        <span>01 — THE PROCESS</span>
+        <h2>How it works</h2>
+      </div>
+
+      <div class="process-step">
+        <strong>01</strong>
+        <span class="process-icon">♧</span>
+        <span>Upload an<br>image</span>
+      </div>
+
+      <div class="process-step">
+        <strong>02</strong>
+        <span class="process-icon">⌘</span>
+        <span>AI image<br>analysis</span>
+      </div>
+
+      <div class="process-step">
+        <strong>03</strong>
+        <span class="process-icon">▥</span>
+        <span>View<br>predictions</span>
+      </div>
+
+      <div class="process-step">
+        <strong>04</strong>
+        <span class="process-icon">♧</span>
+        <span>Explore<br>results</span>
+      </div>
+
+    </section>
+
+    <!-- ABOUT + DETECTOR -->
+    <section class="feature-grid">
+
+      <!-- ABOUT -->
+      <section class="about-section section" id="about">
+
+        <div class="about-copy">
+          <div class="eyebrow">02 — THE CREATOR</div>
+
+          <h2>
+            Meet the mind behind
+            <em>LeafLens.</em>
+          </h2>
+
+          <p>
+            LeafLens was developed by Vainavi Vinayak,
+            a high-school student of Class XII at Ramagya School.
+          </p>
+
+          <p>
+            This project explores the intersection of Artificial
+            Intelligence and plant health through image classification,
+            demonstrating how machine learning can be applied to
+            visual recognition.
+          </p>
+
+          <div class="about-facts">
+            <div>
+              <strong>Creator</strong>
+              <span>Vainavi Vinayak</span>
+            </div>
+            <div>
+              <strong>School</strong>
+              <span>Ramagya School</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-visual">
+          <div class="about-leaf">✿</div>
+          <span>LEARN · EXPERIMENT · IMPROVE</span>
+        </div>
+
+      </section>
+
+      <!-- AI DETECTOR -->
+      <section class="detector-section section" id="detector">
+
+        <div class="eyebrow">03 — THE INTERACTIVE EXPERIENCE</div>
+        <h2>Try the <em>detector.</em></h2>
+
+        <p class="detector-intro">
+          Upload a leaf image and let the AI model analyse its features.
         </p>
-      </div>
 
-      <div class="detector-card">
+        <div class="detector-card">
 
-        <!-- IMAGE UPLOAD -->
-        <div class="upload-panel">
-          <p class="panel-label">01 / YOUR IMAGE</p>
+          <div class="upload-panel">
+            <div class="panel-label">YOUR IMAGE</div>
 
-          <label class="upload-box" for="imageInput">
-            <div class="upload-prompt" id="uploadPrompt">
-              <div class="upload-icon">＋</div>
-              <strong>Choose your leaf image</strong>
-              <span>Click here to browse your device</span>
-              <small>JPG · JPEG · PNG</small>
+            <label class="upload-box" for="imageInput" id="uploadBox">
+
+              <img id="preview" alt="Selected plant leaf preview">
+
+              <div id="uploadPrompt" class="upload-prompt">
+                <span class="upload-icon">＋</span>
+                <strong>Upload your leaf image</strong>
+                <span>or browse files</span>
+                <small>JPG, PNG or WEBP</small>
+              </div>
+
+            </label>
+
+            <input id="imageInput" type="file" accept="image/*" hidden>
+
+            <div class="upload-actions">
+              <button class="button button-primary" id="predictBtn" disabled>
+                Analyse image →
+              </button>
+
+              <button class="button button-quiet" id="resetBtn" type="button">
+                Reset
+              </button>
             </div>
 
-            <img id="preview" alt="Uploaded plant leaf preview">
-          </label>
-
-          <input
-            type="file"
-            id="imageInput"
-            accept="image/*"
-            hidden
-          >
-
-          <div class="upload-actions">
-            <button class="button button-primary" id="predictBtn" disabled>
-              Analyse image
-            </button>
-
-            <button class="button button-secondary" id="resetBtn" type="button">
-              Reset
-            </button>
+            <p class="privacy-note">
+              Your selected image is processed in this browser demo.
+            </p>
           </div>
 
-          <p class="privacy-note">
-            Please upload a clear image of a plant leaf for best results.
-          </p>
+          <div class="result-panel">
+
+            <div class="panel-label">YOUR AI RESULTS</div>
+
+            <div id="resultEmpty" class="result-empty">
+              <div class="result-symbol">✿</div>
+              <strong>Your results will appear here.</strong>
+              <span>Upload an image and select Analyse image.</span>
+            </div>
+
+            <div id="resultContent" hidden>
+
+              <div class="result-kicker">TOP PREDICTION</div>
+              <h3 id="topLabel">—</h3>
+
+              <div class="confidence-line">
+                <span>Confidence</span>
+                <strong id="topConfidence">—</strong>
+              </div>
+
+              <div class="meter">
+                <span id="topMeter"></span>
+              </div>
+
+              <div class="all-predictions-title">
+                ALL CLASS PREDICTIONS
+              </div>
+
+              <div id="predictionList" class="prediction-list"></div>
+
+            </div>
+
+            <div id="status" class="status" role="status">
+              Model not loaded yet.
+            </div>
+
+          </div>
+
         </div>
 
-        <!-- AI RESULTS -->
-        <div class="result-panel">
-          <p class="panel-label">02 / AI PREDICTION</p>
+        <p class="disclaimer">
+          Educational demonstration only. Predictions depend on the
+          examples used to train this model and are not a professional
+          plant diagnosis.
+        </p>
 
-          <div class="result-empty" id="resultEmpty">
-            <div class="result-symbol">✿</div>
-            <strong>Your results will appear here.</strong>
-            <span>Upload an image to begin the analysis.</span>
-          </div>
+      </section>
 
-          <div id="resultContent" hidden>
-            <p class="result-kicker">PREDICTED CATEGORY</p>
-            <h3 id="topLabel">—</h3>
-
-            <div class="confidence-line">
-              <span>Confidence score</span>
-              <strong id="topConfidence">—</strong>
-            </div>
-
-            <div class="meter">
-              <span id="topMeter"></span>
-            </div>
-
-            <p class="all-predictions-title">ALL PREDICTIONS</p>
-            <div class="prediction-list" id="predictionList"></div>
-          </div>
-
-          <p class="status" id="status" aria-live="polite">
-            Loading AI model…
-          </p>
-        </div>
-
-      </div>
-
-      <p class="disclaimer">
-        LeafLens is an educational AI image-classification project.
-        Its predictions are generated by a trained model and should
-        not be treated as a professional plant-health diagnosis.
-      </p>
     </section>
 
   </main>
 
-  <!-- FOOTER -->
   <footer>
-    <a href="#" class="brand">LeafLens<span>.</span></a>
-    <p>A clearer path to plant health.</p>
-    <p>Designed and developed by Vainavi Vinayak.</p>
+    <a class="brand" href="#home">
+      <span class="brand-mark">✿</span>
+      LeafLens.
+    </a>
+
+    <span>A clearer path to plant health.</span>
+
+    <a href="#home">Back to top ↑</a>
   </footer>
 
   <script src="script.js"></script>
+
 </body>
 </html>
